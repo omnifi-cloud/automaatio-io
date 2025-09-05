@@ -1,3 +1,3 @@
-module gitlab.com/omnifi/automaatio/io
+module git.omnifi.foundation/automaatio/io
 
-go 1.21.1
+go 1.25

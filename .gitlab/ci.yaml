@@ -1,19 +1,29 @@
-image: golang:latest
+image: golang:1.25
 
 stages:
     - test
     - build
     - deploy
 
-format:
+test:
     stage: test
     rules:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     script:
-        - go generate ./...
-        - go fmt $(go list ./... | grep -v /vendor/)
-        - go vet $(go list ./... | grep -v /vendor/)
-        - go test -race $(go list ./... | grep -v /vendor/)
+        - go mod download
+        - go fmt ./...
+        - go vet ./...
+        - go test -v -race -coverprofile=coverage.out ./...
+        - go test -bench=. ./...
+    coverage: '/coverage: \d+\.\d+% of statements/'
+    artifacts:
+        reports:
+            coverage_report:
+                coverage_format: cobertura
+                path: coverage.xml
+        paths:
+            - coverage.out
+        expire_in: 1 week
 
 build:macos:
     stage: build
@@ -21,7 +31,7 @@ build:macos:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     script:
         - mkdir -p .bin
-        - go generate ./...
+        - go mod download
         - CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o .bin/darwin-amd64/ ./...
         - CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o .bin/darwin-arm64/ ./...
     artifacts:
@@ -34,7 +44,7 @@ build:linux:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     script:
         - mkdir -p .bin
-        - go generate ./...
+        - go mod download
         - CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o .bin/linux-amd64/ ./...
         - CGO_ENABLED=0 GOOS=linux GOARCH=arm go build -o .bin/linux-arm/ ./... 
         - CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o .bin/linux-arm64/ ./... 
@@ -48,7 +58,7 @@ build:windows:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     script:
         - mkdir -p .bin
-        - go generate ./...
+        - go mod download
         - CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o .bin/windows-amd64/ ./... 
         - CGO_ENABLED=0 GOOS=windows GOARCH=arm go build -o .bin/windows-arm/ ./...
     artifacts:
