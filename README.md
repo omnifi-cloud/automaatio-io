@@ -31,7 +31,7 @@ This package eliminates common patterns that appear across automation projects:
 ## Installation
 
 ```bash
-go get git.omnifi.foundation/automaatio/io
+go get git.omnifi.foundation/cloud/automaatio/io
 ```
 
 ## Quick start
@@ -45,7 +45,7 @@ import (
     "fmt"
     "log"
     
-    "git.omnifi.foundation/automaatio/io"
+    "git.omnifi.foundation/cloud/automaatio/io"
 )
 
 func main() {
@@ -82,7 +82,7 @@ import (
     "fmt"
     "log"
     
-    "git.omnifi.foundation/automaatio/io"
+    "git.omnifi.foundation/cloud/automaatio/io"
 )
 
 func main() {
@@ -110,7 +110,7 @@ import (
     "log"
     "os"
     
-    "git.omnifi.foundation/automaatio/io/compression"
+    "git.omnifi.foundation/cloud/automaatio/io/compression"
 )
 
 func main() {
